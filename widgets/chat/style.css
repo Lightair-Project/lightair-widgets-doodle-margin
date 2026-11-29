@@ -1,0 +1,42 @@
+@font-face{font-family:'Gochi Hand';src:url(fonts/gochi-hand-400-latin.woff) format('woff');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:'Kalam';src:url(fonts/kalam-400-latin.woff) format('woff');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:'Kalam';src:url(fonts/kalam-700-latin.woff) format('woff');font-weight:700;font-style:normal;font-display:block}
+/* The packs' shared base, put in front of every widget's own style.css when a pack is built. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img.emote { display: inline-block; vertical-align: middle; }
+/* Reduce motion (the widget's setting, or the computer's): entrances become short fades, and
+   nothing loops. A widget's own CSS can refine this under .reduce-motion. */
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 160ms !important;
+}
+
+/* Doodle Margin: ballpoint and marker on paper. Gochi Hand for headings, Kalam for the rest. */
+.w { color: var(--ink); font: 400 calc(22px * var(--s)) / 1.25 'Kalam', cursive; }
+.sheet { position: relative; background: var(--bgi), color-mix(in srgb, var(--pap) calc(var(--pa) * 100%), transparent); border: 3px solid var(--ink); border-radius: 5px 14px 7px 16px; box-shadow: 4px 5px 0 rgba(20,20,40,.45); }
+.boil { filter: url(#dmb1); animation: dmboil .6s steps(1) infinite; }
+@keyframes dmboil { 0% { filter: url(#dmb1); } 34% { filter: url(#dmb2); } 67% { filter: url(#dmb3); } }
+.still .boil, .still .anim, .reduce-motion .boil, .reduce-motion .anim { animation: none !important; }
+.hd { font-family: 'Gochi Hand', cursive; font-weight: 400; }
+.hl { display: inline-block; background: linear-gradient(transparent 10%, #FFE24A 10% 92%, transparent 92%); padding: 0 10px; color: #1D2340; font-weight: 700; font-size: calc(18px * var(--s)); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
+.tape { position: absolute; pointer-events: none; opacity: .92; }
+.ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sd { display: block; width: 11px; height: 11px; border-radius: 50%; border: 2.5px solid var(--ink); flex: none; }
+.sd.on { background: var(--acc); }
+.dotrow { display: flex; gap: 7px; flex: none; }
+
+.list { position: absolute; inset: 0; padding: 14px 22px 22px; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; overflow: hidden; -webkit-mask-image: linear-gradient(transparent 0, #000 80px); mask-image: linear-gradient(transparent 0, #000 80px); }
+.st { position: relative; flex: none; padding: 10px 18px 12px; border: 3px solid var(--ink); border-radius: 3px 3px 14px 3px; box-shadow: 3px 4px 0 rgba(20,20,40,.45); color: #1D2340; transform: rotate(var(--rot)); margin-left: var(--ml); margin-right: var(--mr); animation: cin .45s ease-out both; transition: opacity .4s ease; }
+@keyframes cin { 0% { transform: translateY(16px) rotate(calc(var(--rot) + 5deg)); opacity: 0; } 100% { transform: rotate(var(--rot)); opacity: var(--op); } }
+.st.gone { opacity: 0 !important; }
+.top { display: flex; align-items: center; gap: 8px; }
+.nm { font-family: 'Gochi Hand', cursive; font-size: calc(26px * var(--s)); line-height: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.role { font-size: calc(17px * var(--s)); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border: 2.5px solid #1D2340; border-radius: 10px 4px 10px 4px; padding: 0 7px; line-height: 1.2; flex: none; }
+.pf { width: 18px; height: 18px; margin-left: auto; opacity: .6; flex: none; }
+.tx { font-size: calc(24px * var(--s)); line-height: 1.18; margin-top: 3px; overflow-wrap: anywhere; }
+.tx img.emote { height: 1.3em; margin: 0 2px; vertical-align: -.3em; }
+.reduce-motion .st { animation: cfade .3s ease both; }
+@keyframes cfade { from { opacity: 0; transform: rotate(var(--rot)); } to { opacity: var(--op); transform: rotate(var(--rot)); } }

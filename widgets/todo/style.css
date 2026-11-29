@@ -1,0 +1,44 @@
+@font-face{font-family:'Gochi Hand';src:url(fonts/gochi-hand-400-latin.woff) format('woff');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:'Kalam';src:url(fonts/kalam-400-latin.woff) format('woff');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:'Kalam';src:url(fonts/kalam-700-latin.woff) format('woff');font-weight:700;font-style:normal;font-display:block}
+/* The packs' shared base, put in front of every widget's own style.css when a pack is built. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img.emote { display: inline-block; vertical-align: middle; }
+/* Reduce motion (the widget's setting, or the computer's): entrances become short fades, and
+   nothing loops. A widget's own CSS can refine this under .reduce-motion. */
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 160ms !important;
+}
+
+/* Doodle Margin: ballpoint and marker on paper. Gochi Hand for headings, Kalam for the rest. */
+.w { color: var(--ink); font: 400 calc(22px * var(--s)) / 1.25 'Kalam', cursive; }
+.sheet { position: relative; background: var(--bgi), color-mix(in srgb, var(--pap) calc(var(--pa) * 100%), transparent); border: 3px solid var(--ink); border-radius: 5px 14px 7px 16px; box-shadow: 4px 5px 0 rgba(20,20,40,.45); }
+.boil { filter: url(#dmb1); animation: dmboil .6s steps(1) infinite; }
+@keyframes dmboil { 0% { filter: url(#dmb1); } 34% { filter: url(#dmb2); } 67% { filter: url(#dmb3); } }
+.still .boil, .still .anim, .reduce-motion .boil, .reduce-motion .anim { animation: none !important; }
+.hd { font-family: 'Gochi Hand', cursive; font-weight: 400; }
+.hl { display: inline-block; background: linear-gradient(transparent 10%, #FFE24A 10% 92%, transparent 92%); padding: 0 10px; color: #1D2340; font-weight: 700; font-size: calc(18px * var(--s)); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
+.tape { position: absolute; pointer-events: none; opacity: .92; }
+.ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sd { display: block; width: 11px; height: 11px; border-radius: 50%; border: 2.5px solid var(--ink); flex: none; }
+.sd.on { background: var(--acc); }
+.dotrow { display: flex; gap: 7px; flex: none; }
+
+.frame { position: absolute; left: 12px; right: 16px; top: 14px; bottom: 20px; }
+.box { width: 100%; height: 100%; padding: 16px 26px 12px 70px; transform: rotate(.7deg); }
+.head { font-size: calc(42px * var(--s)); line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row { display: flex; align-items: center; gap: 14px; height: 54px; position: relative; }
+.bx { flex: none; width: 34px; height: 34px; border: 3px solid var(--ink); border-radius: 5px 8px 4px 9px; background: #fff; display: flex; align-items: center; justify-content: center; }
+.bx svg { overflow: visible; }
+.tick { stroke-dasharray: 40; stroke-dashoffset: 0; animation: tick .35s ease-out; }
+@keyframes tick { 0% { stroke-dashoffset: 40; } 100% { stroke-dashoffset: 0; } }
+.tx { font-size: calc(26px * var(--s)); font-weight: 700; line-height: 1.1; position: relative; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tx.done { color: color-mix(in srgb, var(--ink) 70%, transparent); }
+.strike { position: absolute; left: -4px; right: -4px; top: 50%; height: 8px; margin-top: -4px; }
+.txw { position: relative; min-width: 0; }
+.count { margin-top: 6px; font-size: calc(20px * var(--s)); font-weight: 700; color: var(--acc); }
+.reduce-motion .tick { animation: none; }
